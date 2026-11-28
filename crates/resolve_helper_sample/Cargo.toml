@@ -1,0 +1,14 @@
+[package]
+name = "resolve_helper_sample"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Example application demonstrating resolve_helper entity resolution."
+keywords = ["example", "resolution", "dependency-injection"]
+categories = ["development-tools"]
+
+[dependencies]
+nexustack.workspace = true
+resolve_helper = { path = "../resolve_helper" }
+tokio.workspace = true

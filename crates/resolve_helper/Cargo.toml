@@ -1,0 +1,57 @@
+[package]
+name = "resolve_helper"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Resolve Rust values into validated targets using contexts and dependency injection."
+keywords = ["resolution", "validation", "dependency-injection"]
+categories = ["development-tools"]
+
+[features]
+default = ["macros"]
+macros = []
+chrono = ["dep:chrono"]
+cron = ["dep:cron"]
+url = ["dep:url"]
+uuid = ["dep:uuid"]
+
+[dependencies]
+chrono = { workspace = true, optional = true }
+cron = { workspace = true, optional = true }
+nexustack.workspace = true
+thiserror.workspace = true
+url = { workspace = true, optional = true }
+uuid = { workspace = true, optional = true }
+resolve_helper_macros = { path = "../resolve_helper_macros" }
+
+[dev-dependencies]
+tokio.workspace = true
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lints.rust]
+missing_docs = "warn"
+
+[lints.clippy]
+pedantic = "warn"
+nursery = "warn"
+cargo = "warn"
+style = "warn"
+perf = "warn"
+complexity = "warn"
+suspicious = "warn"
+correctness = "warn"
+redundant_pub_crate = { level = "allow", priority = 1 }
+large_stack_frames = { level = "warn", priority = 1 }
+large_types_passed_by_value = { level = "warn", priority = 1 }
+unwrap_used = { level = "allow", priority = 1 }
+expect_used = { level = "allow", priority = 1 }
+dbg_macro = { level = "allow", priority = 1 }
+todo = { level = "allow", priority = 1 }
+
+[lints.rustdoc]
+missing_crate_level_docs = "warn"
+unescaped_backticks = "warn"
